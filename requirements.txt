@@ -1,0 +1,3 @@
+# Core demo pipeline, tests, and local RevOps Review Console use Python 3 standard library only.
+# Install inference-sdk optionally for native Roboflow SDK calls in --mode live:
+inference-sdk>=0.40.0

@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roboflow GTM Lead Ops | RevOps Review Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --paper: #F6F7F9;
+  --surface: #FFFFFF;
+  --surface-subtle: #F9FAFC;
+  --border: #E2E6EE;
+  --border-strong: #CBD3E1;
+  --ink: #121722;
+  --ink-muted: #525E75;
+  --brand: #5B46F6;
+  --brand-soft: #EFEBFD;
+  --brand-hover: #4934E0;
+  --ok: #157F53;
+  --ok-bg: #E8F7F0;
+  --warn: #B45309;
+  --warn-bg: #FEF4E2;
+  --bad: #B91C1C;
+  --bad-bg: #FDECEC;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.app-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 22px 32px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-subtle);
+}
+
+.btn-ok {
+  background: var(--ok);
+  color: #FFFFFF;
+}
+
+.btn-ok:hover:not(:disabled) {
+  background: #0F6742;
+}
+
+.btn-danger {
+  background: var(--surface);
+  color: var(--bad);
+  border-color: #F3C4C4;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--bad-bg);
+}
+
+.btn-xs {
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.pill-ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.pill-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.pill-bad {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.pill-brand {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.pill-neutral {
+  background: #ECEFF5;
+  color: #364152;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.kpi-cell {
+  padding: 12px 16px;
+  border-right: 1px solid var(--border);
+}
+
+.kpi-cell:last-child {
+  border-right: none;
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 2px;
+  color: var(--ink);
+}
+
+.kpi-value.ok { color: var(--ok); }
+.kpi-value.warn { color: var(--warn); }
+.kpi-value.bad { color: var(--bad); }
+.kpi-value.brand { color: var(--brand); }
+
+.toast {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.toast.ok {
+  background: var(--ok-bg);
+  border-color: #B4E2CD;
+  color: var(--ok);
+}
+
+.toast.warn {
+  background: var(--warn-bg);
+  border-color: #F4D5A1;
+  color: var(--warn);
+}
+
+.toast.hidden {
+  display: none;
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: 370px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.queue-pane {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.queue-header {
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.queue-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.queue-title-row h2 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+.queue-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.queue-item {
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  background: var(--surface);
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.queue-item:last-child {
+  border-bottom: none;
+}
+
+.queue-item:hover {
+  background: var(--surface-subtle);
+}
+
+.queue-item.selected {
+  background: #F4F2FF;
+  border-left-color: var(--brand);
+}
+
+.queue-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.queue-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.queue-meta {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.queue-row-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.dot-ok { background: var(--ok); }
+.dot-warn { background: var(--warn); }
+.dot-bad { background: var(--bad); }
+
+.inspector-pane {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.inspector-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.inspector-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.inspector-sub {
+  margin: 3px 0 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.head-badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  padding: 14px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.panel-head h3 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.badge-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 400;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.badge-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ocr-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ocr-overlay.hidden {
+  display: none;
+}
+
+.toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.booth-note {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.kv-item {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.kv-label {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.kv-val {
+  font-size: 13px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.routing-note {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+}
+
+.diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.diff-table th,
+.diff-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.diff-table th {
+  background: #F3F5F9;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.checks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+}
+
+.check-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.check-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.check-detail {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.field-group input,
+.field-group select {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
+.field-group input:disabled,
+.field-group select:disabled {
+  background: #F1F3F7;
+  color: var(--ink-muted);
+}
+
+.decision-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.decision-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.static-note {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 1100px) {
+  .kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .kpi-cell {
+    border-bottom: 1px solid var(--border);
+  }
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+  .evidence-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true">RF</div>
+        <div>
+          <h1>Roboflow GTM Lead Ops</h1>
+          <p class="subtitle">Event Badge Capture to Governed Salesforce Ingestion</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="mode-pill" class="pill pill-neutral">Loading...</span>
+        <button id="btn-export-json" class="btn btn-secondary" type="button">Download Upsert JSON</button>
+        <button id="btn-reset" class="btn btn-secondary" type="button">Reset Demo</button>
+        <button id="btn-commit-all" class="btn btn-primary" type="button">Commit Approved</button>
+      </div>
+    </header>
+
+    <section class="kpi-strip" id="kpi-strip" aria-label="Pipeline metrics"></section>
+
+    <div id="toast-banner" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <main class="workbench">
+      <aside class="queue-pane" aria-label="Capture review queue">
+        <div class="queue-header">
+          <div class="queue-title-row">
+            <h2>Ingestion Queue</h2>
+            <span id="queue-count" class="mono muted">0 items</span>
+          </div>
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter captures by review status">
+            <button class="filter-chip active" data-filter="ALL" type="button">All</button>
+            <button class="filter-chip" data-filter="NEEDS_REVIEW" type="button">Needs Review</button>
+            <button class="filter-chip" data-filter="APPROVED" type="button">Approved</button>
+            <button class="filter-chip" data-filter="REJECTED" type="button">Rejected</button>
+          </div>
+        </div>
+        <div class="queue-list" id="queue-list"></div>
+      </aside>
+
+      <section class="inspector-pane" id="inspector-pane" aria-label="Capture inspector">
+        <div class="empty-state">Select a capture from the queue to inspect OCR evidence, routing, and governance checks.</div>
+      </section>
+    </main>
+  </div>
+  <script>
+window.__STATIC_SNAPSHOT__ = {"static_mode": true, "summary": {"org_name": "Roboflow GTM Demo Sandbox", "counts": {"total": 6, "approved": 3, "needs_review": 2, "rejected": 1, "committed": 0, "duplicates_prevented": 3}, "action_breakdown": {"CREATE_LEAD": 2, "ATTACH_CAMPAIGN_MEMBER": 1, "CREATE_CONTACT_UNDER_ACCOUNT": 1, "MERGE_OR_ENRICH_LEAD": 1, "NO_OP_REJECTED": 1}, "crm_totals": {"accounts": 3, "contacts": 2, "leads": 1, "campaign_members": 0}}, "captures": [{"capture_id": "CAP-001", "capture_hash": "ece3565c9dc5dcc1", "captured_at": "2026-12-02T10:12:18Z", "captured_by": "Booth Rep - Alex M.", "campaign_id": "701RF0000001VIS", "campaign_name": "Vision AI Summit 2026 - Booth", "execution_mode": "demo", "image_file": "data/sample_badges/cap_001_sienna_brooks.svg", "booth_notes": "Asked about edge deployment for 14 packaging plants in Q1.", "raw_ocr_text": "VISION AI SUMMIT 2026\nATTENDEE\nSIENNA BROOKS\nVP of Manufacturing Systems\nAEROFORGE AUTOMATION\nsienna.brooks@aeroforge.io\n(312) 555-0184 | Chicago, IL", "ocr_predictions": [{"text": "SIENNA BROOKS", "confidence": 0.98, "x": 225, "y": 146, "width": 250, "height": 34}, {"text": "VP of Manufacturing Systems", "confidence": 0.96, "x": 255, "y": 186, "width": 310, "height": 22}, {"text": "AEROFORGE AUTOMATION", "confidence": 0.97, "x": 240, "y": 224, "width": 280, "height": 24}, {"text": "sienna.brooks@aeroforge.io", "confidence": 0.97, "x": 242, "y": 274, "width": 284, "height": 20}, {"text": "(312) 555-0184 | Chicago, IL", "confidence": 0.94, "x": 245, "y": 304, "width": 290, "height": 18}], "extraction_notes": "Crisp badge photo; all fields verified.", "is_vendor_or_non_lead": false, "quality_metrics": {"avg_ocr_confidence": 0.964, "min_ocr_confidence": 0.94, "ocr_token_count": 5, "missing_required_fields": []}, "normalized": {"full_name": "Sienna Brooks", "first_name": "Sienna", "last_name": "Brooks", "title": "VP of Manufacturing Systems", "seniority_tier": "Executive", "company": "AeroForge Automation", "company_key": "aeroforge automation", "email": "sienna.brooks@aeroforge.io", "email_domain": "aeroforge.io", "email_valid": true, "is_free_email": false, "suspected_email_typo": false, "suggested_email": "", "company_domain": "aeroforge.io", "phone_raw": "(312) 555-0184", "phone_e164": "+13125550184", "phone_valid": true, "region_hint": "Chicago, IL", "territory": "US-East"}, "routing_plan": {"action": "CREATE_LEAD", "target_object": "Lead", "dedup_path": "NET_NEW_PROSPECT", "matched_record_type": null, "matched_record_id": null, "matched_account_id": null, "matched_account_name": null, "owner_id": "005RF0000002ENTE", "owner_name": "Marcus Cole", "segment": "Enterprise", "territory": "US-East", "sla_minutes": 15, "routing_reason": "Net-new prospect (Executive title -> Enterprise, territory US-East). Assigned to Marcus Cole (Enterprise AE) with 15-min speed-to-lead SLA.", "field_diffs": {}, "fuzzy_account_hint": null}, "governance": {"status": "APPROVED_DRY_RUN", "auto_eligible": true, "reason_codes": ["POLICY_PASSED"], "summary": "Passed all quality and dedup checks; ready for idempotent dry-run commit.", "suggested_fixes": {}, "checks": [{"code": "LEAD_CLASSIFICATION", "status": "PASS", "detail": "Confirmed conference attendee badge or business card."}, {"code": "REQUIRED_FIELDS", "status": "PASS", "detail": "Name, company, and email are all present."}, {"code": "OCR_CONFIDENCE", "status": "PASS", "detail": "OCR confidence passed (min 0.94, avg 0.96)."}]}, "review_status": "APPROVED_DRY_RUN", "commit_status": "DRY_RUN_ONLY", "committed_record_type": null, "committed_record_id": null, "committed_campaign_member_id": null, "reviewer_actor": null, "reviewer_notes": null, "updated_at": "2026-12-02T19:51:14Z", "image_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDAwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjQwMCI+CiAgPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI0MDAiIHJ4PSIxOCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjRDVEQ0U2IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIyNzUiIHk9IjE0IiB3aWR0aD0iOTAiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSIjRTZFQkYyIi8+CiAgPHJlY3QgeD0iMCIgeT0iNDIiIHdpZHRoPSI2NDAiIGhlaWdodD0iNTgiIGZpbGw9IiMxNzFDMjgiLz4KICA8dGV4dCB4PSIzNiIgeT0iNzYiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBTYW5zLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRkZGRkZGIiBsZXR0ZXItc3BhY2luZz0iMS4yIj5WSVNJT04gQUkgU1VNTUlUIDIwMjY8L3RleHQ+CiAgPHJlY3QgeD0iNDk4IiB5PSI1NyIgd2lkdGg9IjEwNiIgaGVpZ2h0PSIyOCIgcng9IjYiIGZpbGw9IiM1QjQ2RjYiLz4KICA8dGV4dCB4PSI1NTEiIHk9Ijc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSUJNIFBsZXggTW9ubywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjRkZGRkZGIj5BVFRFTkRFRTwvdGV4dD4KCiAgPHRleHQgeD0iMTAwIiB5PSIxNTYiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBTYW5zLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIxNzIyIj5TSUVOTkEgQlJPT0tTPC90ZXh0PgogIDx0ZXh0IHg9IjEwMCIgeT0iMTkyIiBmb250LWZhbWlseT0iSUJNIFBsZXggU2FucywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzNCNDU1OSI+VlAgb2YgTWFudWZhY3R1cmluZyBTeXN0ZW1zPC90ZXh0PgogIDx0ZXh0IHg9IjEwMCIgeT0iMjMyIiBmb250LWZhbWlseT0iSUJNIFBsZXggU2FucywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzVCNDZGNiI+QUVST0ZPUkdFIEFVVE9NQVRJT048L3RleHQ+CgogIDxsaW5lIHgxPSIxMDAiIHkxPSIyNTIiIHgyPSI1NDAiIHkyPSIyNTIiIHN0cm9rZT0iI0UyRTZFRSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8dGV4dCB4PSIxMDAiIHk9IjI4MCIgZm9udC1mYW1pbHk9IklCTSBQbGV4IE1vbm8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzFGMjkzNyI+c2llbm5hLmJyb29rc0BhZXJvZm9yZ2UuaW88L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIzMDkiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBNb25vLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM1MjVFNzUiPigzMTIpIDU1NS0wMTg0IHwgQ2hpY2FnbywgSUw8L3RleHQ+CgogIDxyZWN0IHg9IjM2IiB5PSIzNDYiIHdpZHRoPSI1NjgiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjRjNGNUY5Ii8+CiAgPHRleHQgeD0iNTIiIHk9IjM2NyIgZm9udC1mYW1pbHk9IklCTSBQbGV4IE1vbm8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzUyNUU3NSI+UEFTUyBJRDogVklTMjYtODg0MTIgIHwgIFRSQUNLOiBJTkRVU1RSSUFMIFZJU0lPTjwvdGV4dD4KPC9zdmc+Cg=="}, {"capture_id": "CAP-002", "capture_hash": "4e9b29692a46b0c9", "captured_at": "2026-12-02T10:28:44Z", "captured_by": "Booth Rep - Alex M.", "campaign_id": "701RF0000001VIS", "campaign_name": "Vision AI Summit 2026 - Booth", "execution_mode": "demo", "image_file": "data/sample_badges/cap_002_hannah_cho.svg", "booth_notes": "Current Nexus customer; stopped by to ask about Workflow v2 latency benchmarks.", "raw_ocr_text": "VISION AI SUMMIT 2026\nSPEAKER\nHANNAH CHO\nDirector of Computer Vision\nNEXUS ROBOTICS INC.\nhannah.cho@nexusrobotics.com\nSan Francisco, CA", "ocr_predictions": [{"text": "HANNAH CHO", "confidence": 0.99, "x": 210, "y": 146, "width": 220, "height": 34}, {"text": "Director of Computer Vision", "confidence": 0.97, "x": 250, "y": 186, "width": 300, "height": 22}, {"text": "NEXUS ROBOTICS INC.", "confidence": 0.98, "x": 235, "y": 224, "width": 270, "height": 24}, {"text": "hannah.cho@nexusrobotics.com", "confidence": 0.99, "x": 255, "y": 274, "width": 310, "height": 20}], "extraction_notes": "Speaker badge; clear print.", "is_vendor_or_non_lead": false, "quality_metrics": {"avg_ocr_confidence": 0.982, "min_ocr_confidence": 0.97, "ocr_token_count": 4, "missing_required_fields": []}, "normalized": {"full_name": "Hannah Cho", "first_name": "Hannah", "last_name": "Cho", "title": "Director of Computer Vision", "seniority_tier": "Executive", "company": "Nexus Robotics Inc.", "company_key": "nexus robotics", "email": "hannah.cho@nexusrobotics.com", "email_domain": "nexusrobotics.com", "email_valid": true, "is_free_email": false, "suspected_email_typo": false, "suggested_email": "", "company_domain": "nexusrobotics.com", "phone_raw": "", "phone_e164": "", "phone_valid": true, "region_hint": "San Francisco, CA", "territory": "US-West"}, "routing_plan": {"action": "ATTACH_CAMPAIGN_MEMBER", "target_object": "CampaignMember", "dedup_path": "EXACT_CONTACT_EMAIL", "matched_record_type": "Contact", "matched_record_id": "003RF0000001DCK", "matched_account_id": "001RF0000001NXS", "matched_account_name": "Nexus Robotics Inc.", "owner_id": "005RF0000001ENTW", "owner_name": "Elena Vance", "segment": "Enterprise", "territory": "US-West", "sla_minutes": 15, "routing_reason": "Matched existing Contact 003RF0000001DCK at customer Account 'Nexus Robotics Inc.'. Prevented duplicate Lead; routing booth touchpoint to existing Account Owner Elena Vance.", "field_diffs": {}, "fuzzy_account_hint": null}, "governance": {"status": "APPROVED_DRY_RUN", "auto_eligible": true, "reason_codes": ["POLICY_PASSED"], "summary": "Passed all quality and dedup checks; ready for idempotent dry-run commit.", "suggested_fixes": {}, "checks": [{"code": "LEAD_CLASSIFICATION", "status": "PASS", "detail": "Confirmed conference attendee badge or business card."}, {"code": "REQUIRED_FIELDS", "status": "PASS", "detail": "Name, company, and email are all present."}, {"code": "OCR_CONFIDENCE", "status": "PASS", "detail": "OCR confidence passed (min 0.97, avg 0.98)."}]}, "review_status": "APPROVED_DRY_RUN", "commit_status": "DRY_RUN_ONLY", "committed_record_type": null, "committed_record_id": null, "committed_campaign_member_id": null, "reviewer_actor": null, "reviewer_notes": null, "updated_at": "2026-12-02T19:51:14Z", "image_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDAwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjQwMCI+CiAgPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI0MDAiIHJ4PSIxOCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjRDVEQ0U2IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIyNzUiIHk9IjE0IiB3aWR0aD0iOTAiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSIjRTZFQkYyIi8+CiAgPHJlY3QgeD0iMCIgeT0iNDIiIHdpZHRoPSI2NDAiIGhlaWdodD0iNTgiIGZpbGw9IiMxNzFDMjgiLz4KICA8dGV4dCB4PSIzNiIgeT0iNzYiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBTYW5zLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRkZGRkZGIiBsZXR0ZXItc3BhY2luZz0iMS4yIj5WSVNJT04gQUkgU1VNTUlUIDIwMjY8L3RleHQ+CiAgPHJlY3QgeD0iNDk4IiB5PSI1NyIgd2lkdGg9IjEwNiIgaGVpZ2h0PSIyOCIgcng9IjYiIGZpbGw9IiMxNTdGNTMiLz4KICA8dGV4dCB4PSI1NTEiIHk9Ijc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSUJNIFBsZXggTW9ubywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjRkZGRkZGIj5TUEVBS0VSPC90ZXh0PgoKICA8dGV4dCB4PSIxMDAiIHk9IjE1NiIgZm9udC1mYW1pbHk9IklCTSBQbGV4IFNhbnMsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMjE3MjIiPkhBTk5BSCBDSE88L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIxOTIiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBTYW5zLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjM0I0NTU5Ij5EaXJlY3RvciBvZiBDb21wdXRlciBWaXNpb248L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIyMzIiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBTYW5zLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTU3RjUzIj5ORVhVUyBST0JPVElDUyBJTkMuPC90ZXh0PgoKICA8bGluZSB4MT0iMTAwIiB5MT0iMjUyIiB4Mj0iNTQwIiB5Mj0iMjUyIiBzdHJva2U9IiNFMkU2RUUiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iMTAwIiB5PSIyODAiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBNb25vLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxRjI5MzciPmhhbm5haC5jaG9AbmV4dXNyb2JvdGljcy5jb208L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIzMDkiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBNb25vLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM1MjVFNzUiPlNhbiBGcmFuY2lzY28sIENBPC90ZXh0PgoKICA8cmVjdCB4PSIzNiIgeT0iMzQ2IiB3aWR0aD0iNTY4IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI0YzRjVGOSIvPgogIDx0ZXh0IHg9IjUyIiB5PSIzNjciIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBNb25vLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM1MjVFNzUiPlBBU1MgSUQ6IFZJUzI2LVNQSzA5ICB8ICBLRVlOT1RFOiBST0JPVElDUyBBVCBTQ0FMRTwvdGV4dD4KPC9zdmc+Cg=="}, {"capture_id": "CAP-003", "capture_hash": "b4e5ea56885df000", "captured_at": "2026-12-02T11:05:09Z", "captured_by": "Booth Rep - Samira K.", "campaign_id": "701RF0000001VIS", "campaign_name": "Vision AI Summit 2026 - Booth", "execution_mode": "demo", "image_file": "data/sample_badges/cap_003_carlos_mendez.svg", "booth_notes": "New operations lead from Vertex Logistics east coast hub looking at dock camera QA.", "raw_ocr_text": "VISION AI SUMMIT 2026\nATTENDEE\nCARLOS MENDEZ\nSenior Operations Engineer\nVERTEX LOGISTICS GROUP\ncarlos.mendez@vertexlogistics.io\n212-555-0177 | New York, NY", "ocr_predictions": [{"text": "CARLOS MENDEZ", "confidence": 0.97, "x": 230, "y": 146, "width": 260, "height": 34}, {"text": "Senior Operations Engineer", "confidence": 0.95, "x": 248, "y": 186, "width": 296, "height": 22}, {"text": "VERTEX LOGISTICS GROUP", "confidence": 0.97, "x": 246, "y": 224, "width": 292, "height": 24}, {"text": "carlos.mendez@vertexlogistics.io", "confidence": 0.96, "x": 260, "y": 274, "width": 320, "height": 20}, {"text": "212-555-0177 | New York, NY", "confidence": 0.93, "x": 245, "y": 304, "width": 290, "height": 18}], "extraction_notes": "Clear badge scan.", "is_vendor_or_non_lead": false, "quality_metrics": {"avg_ocr_confidence": 0.956, "min_ocr_confidence": 0.93, "ocr_token_count": 5, "missing_required_fields": []}, "normalized": {"full_name": "Carlos Mendez", "first_name": "Carlos", "last_name": "Mendez", "title": "Senior Operations Engineer", "seniority_tier": "IC", "company": "Vertex Logistics Group", "company_key": "vertex logistics", "email": "carlos.mendez@vertexlogistics.io", "email_domain": "vertexlogistics.io", "email_valid": true, "is_free_email": false, "suspected_email_typo": false, "suggested_email": "", "company_domain": "vertexlogistics.io", "phone_raw": "212-555-0177", "phone_e164": "+12125550177", "phone_valid": true, "region_hint": "New York, NY", "territory": "US-East"}, "routing_plan": {"action": "CREATE_CONTACT_UNDER_ACCOUNT", "target_object": "Contact", "dedup_path": "EXISTING_ACCOUNT_DOMAIN", "matched_record_type": "Account", "matched_record_id": "001RF0000002VRT", "matched_account_id": "001RF0000002VRT", "matched_account_name": "Vertex Logistics Group", "owner_id": "005RF0000002ENTE", "owner_name": "Marcus Cole", "segment": "Enterprise", "territory": "US-East", "sla_minutes": 15, "routing_reason": "Email domain 'vertexlogistics.io' matched existing Customer Account 'Vertex Logistics Group' (001RF0000002VRT). Creating Contact directly under Account and routing to Account Owner Marcus Cole instead of SDR queue.", "field_diffs": {}, "fuzzy_account_hint": null}, "governance": {"status": "APPROVED_DRY_RUN", "auto_eligible": true, "reason_codes": ["POLICY_PASSED"], "summary": "Passed all quality and dedup checks; ready for idempotent dry-run commit.", "suggested_fixes": {}, "checks": [{"code": "LEAD_CLASSIFICATION", "status": "PASS", "detail": "Confirmed conference attendee badge or business card."}, {"code": "REQUIRED_FIELDS", "status": "PASS", "detail": "Name, company, and email are all present."}, {"code": "OCR_CONFIDENCE", "status": "PASS", "detail": "OCR confidence passed (min 0.93, avg 0.96)."}]}, "review_status": "APPROVED_DRY_RUN", "commit_status": "DRY_RUN_ONLY", "committed_record_type": null, "committed_record_id": null, "committed_campaign_member_id": null, "reviewer_actor": null, "reviewer_notes": null, "updated_at": "2026-12-02T19:51:14Z", "image_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDAwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjQwMCI+CiAgPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI0MDAiIHJ4PSIxOCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjRDVEQ0U2IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIyNzUiIHk9IjE0IiB3aWR0aD0iOTAiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSIjRTZFQkYyIi8+CiAgPHJlY3QgeD0iMCIgeT0iNDIiIHdpZHRoPSI2NDAiIGhlaWdodD0iNTgiIGZpbGw9IiMxNzFDMjgiLz4KICA8dGV4dCB4PSIzNiIgeT0iNzYiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBTYW5zLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRkZGRkZGIiBsZXR0ZXItc3BhY2luZz0iMS4yIj5WSVNJT04gQUkgU1VNTUlUIDIwMjY8L3RleHQ+CiAgPHJlY3QgeD0iNDk4IiB5PSI1NyIgd2lkdGg9IjEwNiIgaGVpZ2h0PSIyOCIgcng9IjYiIGZpbGw9IiM1QjQ2RjYiLz4KICA8dGV4dCB4PSI1NTEiIHk9Ijc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSUJNIFBsZXggTW9ubywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjRkZGRkZGIj5BVFRFTkRFRTwvdGV4dD4KCiAgPHRleHQgeD0iMTAwIiB5PSIxNTYiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBTYW5zLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIxNzIyIj5DQVJMT1MgTUVOREVaPC90ZXh0PgogIDx0ZXh0IHg9IjEwMCIgeT0iMTkyIiBmb250LWZhbWlseT0iSUJNIFBsZXggU2FucywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzNCNDU1OSI+U2VuaW9yIE9wZXJhdGlvbnMgRW5naW5lZXI8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIyMzIiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBTYW5zLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNUI0NkY2Ij5WRVJURVggTE9HSVNUSUNTIEdST1VQPC90ZXh0PgoKICA8bGluZSB4MT0iMTAwIiB5MT0iMjUyIiB4Mj0iNTQwIiB5Mj0iMjUyIiBzdHJva2U9IiNFMkU2RUUiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPHRleHQgeD0iMTAwIiB5PSIyODAiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBNb25vLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxRjI5MzciPmNhcmxvcy5tZW5kZXpAdmVydGV4bG9naXN0aWNzLmlvPC90ZXh0PgogIDx0ZXh0IHg9IjEwMCIgeT0iMzA5IiBmb250LWZhbWlseT0iSUJNIFBsZXggTW9ubywgbW9ub3NwYWNlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjNTI1RTc1Ij4yMTItNTU1LTAxNzcgfCBOZXcgWW9yaywgTlk8L3RleHQ+CgogIDxyZWN0IHg9IjM2IiB5PSIzNDYiIHdpZHRoPSI1NjgiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjRjNGNUY5Ii8+CiAgPHRleHQgeD0iNTIiIHk9IjM2NyIgZm9udC1mYW1pbHk9IklCTSBQbGV4IE1vbm8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzUyNUU3NSI+UEFTUyBJRDogVklTMjYtNDQxMDkgIHwgIFRSQUNLOiBMT0dJU1RJQ1MgJmFtcDsgU1VQUExZIENIQUlOPC90ZXh0Pgo8L3N2Zz4K"}, {"capture_id": "CAP-004", "capture_hash": "6c6535f879bade41", "captured_at": "2026-12-02T11:41:30Z", "captured_by": "Booth Rep - Samira K.", "campaign_id": "701RF0000001VIS", "campaign_name": "Vision AI Summit 2026 - Booth", "execution_mode": "demo", "image_file": "data/sample_badges/cap_004_jordan_patel.svg", "booth_notes": "Recently promoted to Head of Quality Engineering; wants updated pricing deck.", "raw_ocr_text": "VISION AI SUMMIT 2026\nATTENDEE\nJORDAN PATEL\nHead of Quality Engineering\nMETRICGRID INDUSTRIAL\nj.patel@metricgrid.ai\n(415) 555-0133 | San Jose, CA", "ocr_predictions": [{"text": "JORDAN PATEL", "confidence": 0.96, "x": 222, "y": 146, "width": 244, "height": 34}, {"text": "Head of Quality Engineering", "confidence": 0.95, "x": 252, "y": 186, "width": 304, "height": 22}, {"text": "METRICGRID INDUSTRIAL", "confidence": 0.96, "x": 242, "y": 224, "width": 284, "height": 24}, {"text": "j.patel@metricgrid.ai", "confidence": 0.97, "x": 220, "y": 274, "width": 240, "height": 20}, {"text": "(415) 555-0133 | San Jose, CA", "confidence": 0.95, "x": 248, "y": 304, "width": 296, "height": 18}], "extraction_notes": "Title and direct mobile number differ from existing open lead.", "is_vendor_or_non_lead": false, "quality_metrics": {"avg_ocr_confidence": 0.958, "min_ocr_confidence": 0.95, "ocr_token_count": 5, "missing_required_fields": []}, "normalized": {"full_name": "Jordan Patel", "first_name": "Jordan", "last_name": "Patel", "title": "Head of Quality Engineering", "seniority_tier": "Executive", "company": "MetricGrid Industrial", "company_key": "metricgrid industrial", "email": "j.patel@metricgrid.ai", "email_domain": "metricgrid.ai", "email_valid": true, "is_free_email": false, "suspected_email_typo": false, "suggested_email": "", "company_domain": "metricgrid.ai", "phone_raw": "(415) 555-0133", "phone_e164": "+14155550133", "phone_valid": true, "region_hint": "San Jose, CA", "territory": "US-West"}, "routing_plan": {"action": "MERGE_OR_ENRICH_LEAD", "target_object": "Lead", "dedup_path": "EXACT_LEAD_EMAIL", "matched_record_type": "Lead", "matched_record_id": "00QRF0000001MTR", "matched_account_id": null, "matched_account_name": "MetricGrid Industrial", "owner_id": "005RF0000003MMW", "owner_name": "Priya Nair", "segment": "Mid-Market", "territory": "US-West", "sla_minutes": 60, "routing_reason": "Matched active open Lead 00QRF0000001MTR (Working - Contacted) owned by Priya Nair. Preserved owner and staged field-level enrichment diff for RevOps approval.", "field_diffs": {"title": {"existing": "Engineering Manager", "captured": "Head of Quality Engineering"}, "phone": {"existing": "(blank)", "captured": "+14155550133"}}, "fuzzy_account_hint": null}, "governance": {"status": "NEEDS_HUMAN_REVIEW", "auto_eligible": false, "reason_codes": ["OPEN_LEAD_ENRICHMENT_CONFLICT"], "summary": "Staged for RevOps approval before Salesforce write.", "suggested_fixes": {}, "checks": [{"code": "LEAD_CLASSIFICATION", "status": "PASS", "detail": "Confirmed conference attendee badge or business card."}, {"code": "REQUIRED_FIELDS", "status": "PASS", "detail": "Name, company, and email are all present."}, {"code": "OCR_CONFIDENCE", "status": "PASS", "detail": "OCR confidence passed (min 0.95, avg 0.96)."}, {"code": "OPEN_LEAD_ENRICHMENT_CONFLICT", "status": "WARN", "detail": "Matches active open Lead 00QRF0000001MTR. Human confirmation required before updating: phone, title."}]}, "review_status": "NEEDS_HUMAN_REVIEW", "commit_status": "DRY_RUN_ONLY", "committed_record_type": null, "committed_record_id": null, "committed_campaign_member_id": null, "reviewer_actor": null, "reviewer_notes": null, "updated_at": "2026-12-02T19:51:14Z", "image_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDAwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjQwMCI+CiAgPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI0MDAiIHJ4PSIxOCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjRDVEQ0U2IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIyNzUiIHk9IjE0IiB3aWR0aD0iOTAiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSIjRTZFQkYyIi8+CiAgPHJlY3QgeD0iMCIgeT0iNDIiIHdpZHRoPSI2NDAiIGhlaWdodD0iNTgiIGZpbGw9IiMxNzFDMjgiLz4KICA8dGV4dCB4PSIzNiIgeT0iNzYiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBTYW5zLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRkZGRkZGIiBsZXR0ZXItc3BhY2luZz0iMS4yIj5WSVNJT04gQUkgU1VNTUlUIDIwMjY8L3RleHQ+CiAgPHJlY3QgeD0iNDk4IiB5PSI1NyIgd2lkdGg9IjEwNiIgaGVpZ2h0PSIyOCIgcng9IjYiIGZpbGw9IiM1QjQ2RjYiLz4KICA8dGV4dCB4PSI1NTEiIHk9Ijc2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSUJNIFBsZXggTW9ubywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjRkZGRkZGIj5BVFRFTkRFRTwvdGV4dD4KCiAgPHRleHQgeD0iMTAwIiB5PSIxNTYiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBTYW5zLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTIxNzIyIj5KT1JEQU4gUEFURUw8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIxOTIiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBTYW5zLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjM0I0NTU5Ij5IZWFkIG9mIFF1YWxpdHkgRW5naW5lZXJpbmc8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIyMzIiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBTYW5zLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNUI0NkY2Ij5NRVRSSUNHUklEIElORFVTVFJJQUw8L3RleHQ+CgogIDxsaW5lIHgxPSIxMDAiIHkxPSIyNTIiIHgyPSI1NDAiIHkyPSIyNTIiIHN0cm9rZT0iI0UyRTZFRSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8dGV4dCB4PSIxMDAiIHk9IjI4MCIgZm9udC1mYW1pbHk9IklCTSBQbGV4IE1vbm8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzFGMjkzNyI+ai5wYXRlbEBtZXRyaWNncmlkLmFpPC90ZXh0PgogIDx0ZXh0IHg9IjEwMCIgeT0iMzA5IiBmb250LWZhbWlseT0iSUJNIFBsZXggTW9ubywgbW9ub3NwYWNlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjNTI1RTc1Ij4oNDE1KSA1NTUtMDEzMyB8IFNhbiBKb3NlLCBDQTwvdGV4dD4KCiAgPHJlY3QgeD0iMzYiIHk9IjM0NiIgd2lkdGg9IjU2OCIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNGM0Y1RjkiLz4KICA8dGV4dCB4PSI1MiIgeT0iMzY3IiBmb250LWZhbWlseT0iSUJNIFBsZXggTW9ubywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNTI1RTc1Ij5QQVNTIElEOiBWSVMyNi02MTkwNCAgfCAgVFJBQ0s6IFFVQUxJVFkgQVNTVVJBTkNFPC90ZXh0Pgo8L3N2Zz4K"}, {"capture_id": "CAP-005", "capture_hash": "af0e6672cbbc8f8f", "captured_at": "2026-12-02T13:15:52Z", "captured_by": "Booth Rep - Alex M.", "campaign_id": "701RF0000001VIS", "campaign_name": "Vision AI Summit 2026 - Booth", "execution_mode": "demo", "image_file": "data/sample_badges/cap_005_liam_oconnor.svg", "booth_notes": "Handwritten email on back of card under overhead glare; wants pilot for 3 distribution sites.", "raw_ocr_text": "LIAM O'CONNOR\nPlant Ops Lead\nKestrel Mfg\nliam.ops.kestrel@gmail.con\n(617) 555-019", "ocr_predictions": [{"text": "LIAM O'CONNOR", "confidence": 0.84, "x": 226, "y": 146, "width": 252, "height": 34}, {"text": "Plant Ops Lead", "confidence": 0.78, "x": 205, "y": 186, "width": 210, "height": 22}, {"text": "Kestrel Mfg", "confidence": 0.72, "x": 195, "y": 224, "width": 190, "height": 24}, {"text": "liam.ops.kestrel@gmail.con", "confidence": 0.61, "x": 244, "y": 274, "width": 288, "height": 20}, {"text": "(617) 555-019", "confidence": 0.58, "x": 190, "y": 304, "width": 180, "height": 18}], "extraction_notes": "Glare over email TLD (.con likely .com) and clipped final phone digit.", "is_vendor_or_non_lead": false, "quality_metrics": {"avg_ocr_confidence": 0.706, "min_ocr_confidence": 0.58, "ocr_token_count": 5, "missing_required_fields": []}, "normalized": {"full_name": "Liam O'Connor", "first_name": "Liam", "last_name": "O'Connor", "title": "Plant Ops Lead", "seniority_tier": "Manager", "company": "Kestrel Mfg", "company_key": "kestrel", "email": "liam.ops.kestrel@gmail.con", "email_domain": "gmail.con", "email_valid": false, "is_free_email": true, "suspected_email_typo": true, "suggested_email": "liam.ops.kestrel@gmail.com", "company_domain": "", "phone_raw": "(617) 555-019", "phone_e164": "", "phone_valid": false, "region_hint": "Boston, MA", "territory": "US-East"}, "routing_plan": {"action": "CREATE_LEAD", "target_object": "Lead", "dedup_path": "NET_NEW_PROSPECT", "matched_record_type": null, "matched_record_id": null, "matched_account_id": null, "matched_account_name": null, "owner_id": "005RF0000004MME", "owner_name": "David Kim", "segment": "Mid-Market", "territory": "US-East", "sla_minutes": 60, "routing_reason": "Net-new prospect (Manager title -> Mid-Market, territory US-East). Assigned to David Kim (Mid-Market AE) with 60-min speed-to-lead SLA.", "field_diffs": {}, "fuzzy_account_hint": {"account_id": "001RF0000003KNT", "account_name": "Kestrel Manufacturing", "domain": "kestrelmfg.com", "owner_id": "005RF0000004MME", "owner_name": "David Kim"}}, "governance": {"status": "NEEDS_HUMAN_REVIEW", "auto_eligible": false, "reason_codes": ["LOW_OCR_CONFIDENCE", "DOMAIN_TYPO_SUSPECTED", "PERSONAL_EMAIL_DOMAIN", "PHONE_FORMAT_INCOMPLETE"], "summary": "Staged for RevOps approval before Salesforce write.", "suggested_fixes": {"email": "liam.ops.kestrel@gmail.com", "account_id": "001RF0000003KNT"}, "checks": [{"code": "LEAD_CLASSIFICATION", "status": "PASS", "detail": "Confirmed conference attendee badge or business card."}, {"code": "REQUIRED_FIELDS", "status": "PASS", "detail": "Name, company, and email are all present."}, {"code": "LOW_OCR_CONFIDENCE", "status": "WARN", "detail": "OCR confidence below threshold (min 0.58 < 0.70, avg 0.71)."}, {"code": "DOMAIN_TYPO_SUSPECTED", "status": "WARN", "detail": "Suspected email OCR typo 'liam.ops.kestrel@gmail.con'. Suggested fix: 'liam.ops.kestrel@gmail.com'."}, {"code": "PERSONAL_EMAIL_DOMAIN", "status": "WARN", "detail": "Personal email domain detected; verify corporate domain before account assignment."}, {"code": "PHONE_FORMAT_INCOMPLETE", "status": "WARN", "detail": "Phone '(617) 555-019' could not be normalized to E.164 (possible clipped digit)."}, {"code": "FUZZY_ACCOUNT_MATCH_HINT", "status": "WARN", "detail": "Company name closely matches existing Account 'Kestrel Manufacturing' (kestrelmfg.com, owner David Kim). Confirm before routing."}]}, "review_status": "NEEDS_HUMAN_REVIEW", "commit_status": "DRY_RUN_ONLY", "committed_record_type": null, "committed_record_id": null, "committed_campaign_member_id": null, "reviewer_actor": null, "reviewer_notes": null, "updated_at": "2026-12-02T19:51:14Z", "image_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDAwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjQwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdsYXJlIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjcyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQwIiBoZWlnaHQ9IjQwMCIgcng9IjE4IiBmaWxsPSIjRkFGOEY0IiBzdHJva2U9IiNEOEQyQzUiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxyZWN0IHg9IjI4IiB5PSIyOCIgd2lkdGg9IjU4NCIgaGVpZ2h0PSIzNDQiIHJ4PSIxMCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjRTVFMEQ1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjU2IiB5PSI3MiIgZm9udC1mYW1pbHk9IklCTSBQbGV4IE1vbm8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzhBN0U2QiI+QlVTSU5FU1MgQ0FSRCBCQUNLIChIQU5EV1JJVFRFTiAvIExPVyBMSUdIVCk8L3RleHQ+CgogIDx0ZXh0IHg9IjEwMCIgeT0iMTU2IiBmb250LWZhbWlseT0iSUJNIFBsZXggU2FucywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzJBMkUzNyI+TElBTSBPJ0NPTk5PUjwvdGV4dD4KICA8dGV4dCB4PSIxMDAiIHk9IjE5MiIgZm9udC1mYW1pbHk9IklCTSBQbGV4IFNhbnMsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM1OTYwNkUiPlBsYW50IE9wcyBMZWFkPC90ZXh0PgogIDx0ZXh0IHg9IjEwMCIgeT0iMjMyIiBmb250LWZhbWlseT0iSUJNIFBsZXggU2FucywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzNCNDU1OSI+S2VzdHJlbCBNZmc8L3RleHQ+CgogIDx0ZXh0IHg9IjEwMCIgeT0iMjgwIiBmb250LWZhbWlseT0iSUJNIFBsZXggTW9ubywgbW9ub3NwYWNlIiBmb250LXNpemU9IjE1IiBmaWxsPSIjNEI1NTYzIj5saWFtLm9wcy5rZXN0cmVsQGdtYWlsLmNvbjwvdGV4dD4KICA8dGV4dCB4PSIxMDAiIHk9IjMwOSIgZm9udC1mYW1pbHk9IklCTSBQbGV4IE1vbm8sIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzZCNzI4MCI+KDYxNykgNTU1LTAxOTwvdGV4dD4KCiAgPHBvbHlnb24gcG9pbnRzPSIzMzAsMjggNTgwLDI4IDQ1MCwzNzIgMjEwLDM3MiIgZmlsbD0idXJsKCNnbGFyZSkiLz4KICA8cmVjdCB4PSI0MjQiIHk9IjMyOCIgd2lkdGg9IjE2NCIgaGVpZ2h0PSIyNiIgcng9IjUiIGZpbGw9IiNGRUYzQzciIHN0cm9rZT0iI0Y1OUUwQiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iNTA2IiB5PSIzNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBNb25vLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM5MjQwMEUiPkdMQVJFIC8gQ0xJUFBFRDwvdGV4dD4KPC9zdmc+Cg=="}, {"capture_id": "CAP-006", "capture_hash": "248b21171c79cc25", "captured_at": "2026-12-02T14:02:11Z", "captured_by": "Booth Rep - Samira K.", "campaign_id": "701RF0000001VIS", "campaign_name": "Vision AI Summit 2026 - Booth", "execution_mode": "demo", "image_file": "data/sample_badges/cap_006_booth_flyer.svg", "booth_notes": "Accidental upload of neighboring booth raffle card.", "raw_ocr_text": "WIN A DRONE AT BOOTH #412!\nSCAN QR TO ENTER RAFFLE\nSKYFRAME HARDWARE EXPO GIVEAWAY", "ocr_predictions": [{"text": "WIN A DRONE AT BOOTH #412!", "confidence": 0.91, "x": 280, "y": 152, "width": 360, "height": 30}, {"text": "SCAN QR TO ENTER RAFFLE", "confidence": 0.88, "x": 270, "y": 205, "width": 320, "height": 24}, {"text": "SKYFRAME HARDWARE EXPO GIVEAWAY", "confidence": 0.86, "x": 295, "y": 255, "width": 390, "height": 22}], "extraction_notes": "Promotional raffle flyer with no attendee contact details.", "is_vendor_or_non_lead": true, "quality_metrics": {"avg_ocr_confidence": 0.883, "min_ocr_confidence": 0.86, "ocr_token_count": 3, "missing_required_fields": ["last_name", "email"]}, "normalized": {"full_name": "", "first_name": "", "last_name": "", "title": "", "seniority_tier": "IC", "company": "SkyFrame Hardware", "company_key": "skyframe hardware", "email": "", "email_domain": "", "email_valid": false, "is_free_email": false, "suspected_email_typo": false, "suggested_email": "", "company_domain": "", "phone_raw": "", "phone_e164": "", "phone_valid": true, "region_hint": "", "territory": "Global"}, "routing_plan": {"action": "NO_OP_REJECTED", "target_object": "None", "dedup_path": "NON_LEAD_OR_EMPTY", "matched_record_type": null, "matched_record_id": null, "matched_account_id": null, "matched_account_name": null, "owner_id": null, "owner_name": "Unassigned (Blocked)", "segment": "N/A", "territory": "N/A", "sla_minutes": null, "routing_reason": "Blocked by intake filter; no CRM write planned.", "field_diffs": {}, "fuzzy_account_hint": null}, "governance": {"status": "REJECTED", "auto_eligible": false, "reason_codes": ["NON_LEAD_CAPTURE", "INSUFFICIENT_CONTACT_DATA"], "summary": "Blocked from CRM ingestion by governance policy; retained in audit log only.", "suggested_fixes": {}, "checks": [{"code": "NON_LEAD_CAPTURE", "status": "FAIL", "detail": "Vision classifier marked image as a vendor flyer or non-person handout."}, {"code": "INSUFFICIENT_CONTACT_DATA", "status": "FAIL", "detail": "Missing both contact name and email; cannot construct a valid Salesforce record."}]}, "review_status": "REJECTED", "commit_status": "DRY_RUN_ONLY", "committed_record_type": null, "committed_record_id": null, "committed_campaign_member_id": null, "reviewer_actor": null, "reviewer_notes": null, "updated_at": "2026-12-02T19:51:14Z", "image_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDAwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjQwMCI+CiAgPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI0MDAiIHJ4PSIxOCIgZmlsbD0iI0ZGRjdFRCIgc3Ryb2tlPSIjRkRCQTc0IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIyNCIgeT0iMjQiIHdpZHRoPSI1OTIiIGhlaWdodD0iMzUyIiByeD0iMTIiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0ZFRDdBQSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI4IDYiLz4KICA8cmVjdCB4PSIxOTAiIHk9IjU0IiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjMyIiByeD0iMTYiIGZpbGw9IiNFQTU4MEMiLz4KICA8dGV4dCB4PSIzMjAiIHk9Ijc1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSUJNIFBsZXggTW9ubywgbW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRkZGRkZGIj5FWFBPIEZMT09SIFBST01PIEZMWUVSPC90ZXh0PgoKICA8dGV4dCB4PSIxMDAiIHk9IjE2MCIgZm9udC1mYW1pbHk9IklCTSBQbGV4IFNhbnMsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiM5QTM0MTIiPldJTiBBIERST05FIEFUIEJPT1RIICM0MTIhPC90ZXh0PgogIDx0ZXh0IHg9IjExMCIgeT0iMjEyIiBmb250LWZhbWlseT0iSUJNIFBsZXggU2FucywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI0MyNDEwQyI+U0NBTiBRUiBUTyBFTlRFUiBSQUZGTEU8L3RleHQ+CiAgPHRleHQgeD0iMTAwIiB5PSIyNjIiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBNb25vLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM3QzJEMTIiPlNLWUZSQU1FIEhBUkRXQVJFIEVYUE8gR0lWRUFXQVk8L3RleHQ+CgogIDxyZWN0IHg9IjI2MCIgeT0iMjk0IiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjU4IiByeD0iNiIgZmlsbD0iI0ZGRjdFRCIgc3Ryb2tlPSIjRkRCQTc0Ii8+CiAgPHRleHQgeD0iMzIwIiB5PSIzMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJQk0gUGxleCBNb25vLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM5QTM0MTIiPltRUiBQTEFDRUhPTERFUl08L3RleHQ+Cjwvc3ZnPgo="}], "upsert_plan": {"generated_at": "2026-12-02T19:51:14Z", "dry_run_default": true, "idempotency_key": "Capture_Hash__c", "approved_operations": [{"capture_id": "CAP-001", "external_id_field": "Capture_Hash__c", "external_id": "ece3565c9dc5dcc1", "operation": "CREATE_LEAD", "sobject": "Lead", "matched_record_id": null, "matched_account_id": null, "owner_id": "005RF0000002ENTE", "owner_name": "Marcus Cole", "sla_minutes": 15, "campaign_id": "701RF0000001VIS", "commit_status": "DRY_RUN_ONLY", "fields": {"FirstName": "Sienna", "LastName": "Brooks", "Title": "VP of Manufacturing Systems", "Company": "AeroForge Automation", "Email": "sienna.brooks@aeroforge.io", "Phone": "+13125550184", "LeadSource": "Event Booth - Vision AI Summit 2026 - Booth", "Territory__c": "US-East", "Segment__c": "Enterprise", "Booth_Notes__c": "Asked about edge deployment for 14 packaging plants in Q1."}}, {"capture_id": "CAP-002", "external_id_field": "Capture_Hash__c", "external_id": "4e9b29692a46b0c9", "operation": "ATTACH_CAMPAIGN_MEMBER", "sobject": "CampaignMember", "matched_record_id": "003RF0000001DCK", "matched_account_id": "001RF0000001NXS", "owner_id": "005RF0000001ENTW", "owner_name": "Elena Vance", "sla_minutes": 15, "campaign_id": "701RF0000001VIS", "commit_status": "DRY_RUN_ONLY", "fields": {"FirstName": "Hannah", "LastName": "Cho", "Title": "Director of Computer Vision", "Company": "Nexus Robotics Inc.", "Email": "hannah.cho@nexusrobotics.com", "Phone": "", "LeadSource": "Event Booth - Vision AI Summit 2026 - Booth", "Territory__c": "US-West", "Segment__c": "Enterprise", "Booth_Notes__c": "Current Nexus customer; stopped by to ask about Workflow v2 latency benchmarks."}}, {"capture_id": "CAP-003", "external_id_field": "Capture_Hash__c", "external_id": "b4e5ea56885df000", "operation": "CREATE_CONTACT_UNDER_ACCOUNT", "sobject": "Contact", "matched_record_id": "001RF0000002VRT", "matched_account_id": "001RF0000002VRT", "owner_id": "005RF0000002ENTE", "owner_name": "Marcus Cole", "sla_minutes": 15, "campaign_id": "701RF0000001VIS", "commit_status": "DRY_RUN_ONLY", "fields": {"FirstName": "Carlos", "LastName": "Mendez", "Title": "Senior Operations Engineer", "Company": "Vertex Logistics Group", "Email": "carlos.mendez@vertexlogistics.io", "Phone": "+12125550177", "LeadSource": "Event Booth - Vision AI Summit 2026 - Booth", "Territory__c": "US-East", "Segment__c": "Enterprise", "Booth_Notes__c": "New operations lead from Vertex Logistics east coast hub looking at dock camera QA."}}], "held_or_rejected": [{"capture_id": "CAP-004", "review_status": "NEEDS_HUMAN_REVIEW", "reason_codes": ["OPEN_LEAD_ENRICHMENT_CONFLICT"]}, {"capture_id": "CAP-005", "review_status": "NEEDS_HUMAN_REVIEW", "reason_codes": ["LOW_OCR_CONFIDENCE", "DOMAIN_TYPO_SUSPECTED", "PERSONAL_EMAIL_DOMAIN", "PHONE_FORMAT_INCOMPLETE"]}, {"capture_id": "CAP-006", "review_status": "REJECTED", "reason_codes": ["NON_LEAD_CAPTURE", "INSUFFICIENT_CONTACT_DATA"]}]}};
+</script>
+<script>
+(() => {
+  const state = {
+    staticMode: false,
+    summary: null,
+    captures: [],
+    upsertPlan: null,
+    filter: "ALL",
+    selectedId: null,
+    showOcrBoxes: true,
+  };
+
+  const els = {
+    modePill: document.getElementById("mode-pill"),
+    kpiStrip: document.getElementById("kpi-strip"),
+    queueCount: document.getElementById("queue-count"),
+    queueList: document.getElementById("queue-list"),
+    inspector: document.getElementById("inspector-pane"),
+    filterBar: document.getElementById("filter-bar"),
+    toast: document.getElementById("toast-banner"),
+    btnExport: document.getElementById("btn-export-json"),
+    btnReset: document.getElementById("btn-reset"),
+    btnCommitAll: document.getElementById("btn-commit-all"),
+  };
+
+  function showToast(message, tone = "ok") {
+    els.toast.textContent = message;
+    els.toast.className = `toast ${tone}`;
+    window.clearTimeout(showToast._timer);
+    showToast._timer = window.setTimeout(() => {
+      els.toast.className = "toast hidden";
+    }, 4500);
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function statusCategory(reviewStatus) {
+    if (reviewStatus === "APPROVED_DRY_RUN" || reviewStatus === "APPROVED_HUMAN") return "APPROVED";
+    if (reviewStatus === "NEEDS_HUMAN_REVIEW") return "NEEDS_REVIEW";
+    return "REJECTED";
+  }
+
+  function statusPill(reviewStatus) {
+    const cat = statusCategory(reviewStatus);
+    if (cat === "APPROVED") return `<span class="pill pill-ok">${escapeHtml(reviewStatus)}</span>`;
+    if (cat === "NEEDS_REVIEW") return `<span class="pill pill-warn">${escapeHtml(reviewStatus)}</span>`;
+    return `<span class="pill pill-bad">${escapeHtml(reviewStatus)}</span>`;
+  }
+
+  function commitPill(commitStatus, recordId) {
+    if (commitStatus === "COMMITTED") {
+      return `<span class="pill pill-brand">COMMITTED ${escapeHtml(recordId || "")}</span>`;
+    }
+    return `<span class="pill pill-neutral">DRY_RUN_ONLY</span>`;
+  }
+
+  function dotClass(reviewStatus) {
+    const cat = statusCategory(reviewStatus);
+    if (cat === "APPROVED") return "dot-ok";
+    if (cat === "NEEDS_REVIEW") return "dot-warn";
+    return "dot-bad";
+  }
+
+  function renderTopMode() {
+    if (state.staticMode) {
+      els.modePill.textContent = "Interactive Demo Snapshot";
+      els.modePill.className = "pill pill-neutral";
+      els.btnReset.disabled = true;
+      els.btnCommitAll.disabled = true;
+    } else {
+      els.modePill.textContent = "Live Local Console";
+      els.modePill.className = "pill pill-brand";
+      els.btnReset.disabled = false;
+      els.btnCommitAll.disabled = false;
+    }
+  }
+
+  function renderKpis() {
+    if (!state.summary) return;
+    const c = state.summary.counts;
+    const items = [
+      { label: "Total Captures", value: c.total, cls: "" },
+      { label: "Approved Ready", value: c.approved, cls: "ok" },
+      { label: "Needs Review", value: c.needs_review, cls: "warn" },
+      { label: "Rejected", value: c.rejected, cls: "bad" },
+      { label: "Duplicates Prevented", value: c.duplicates_prevented, cls: "brand" },
+      { label: "Committed to CRM", value: c.committed, cls: "ok" },
+    ];
+    els.kpiStrip.innerHTML = items
+      .map(
+        (item) => `
+          <div class="kpi-cell">
+            <div class="kpi-label">${escapeHtml(item.label)}</div>
+            <div class="kpi-value ${item.cls}">${escapeHtml(item.value)}</div>
+          </div>
+        `
+      )
+      .join("");
+  }
+
+  function filteredCaptures() {
+    if (state.filter === "ALL") return state.captures;
+    return state.captures.filter((cap) => statusCategory(cap.review_status) === state.filter);
+  }
+
+  function renderQueue() {
+    const list = filteredCaptures();
+    els.queueCount.textContent = `${list.length} of ${state.captures.length}`;
+
+    if (!list.length) {
+      els.queueList.innerHTML = `<div class="empty-state">No captures match this filter.</div>`;
+      return;
+    }
+
+    if (!list.some((c) => c.capture_id === state.selectedId)) {
+      state.selectedId = list[0].capture_id;
+    }
+
+    els.queueList.innerHTML = list
+      .map((cap) => {
+        const n = cap.normalized;
+        const plan = cap.routing_plan;
+        const selected = cap.capture_id === state.selectedId ? "selected" : "";
+        const displayName = n.full_name || "(No attendee name detected)";
+        const displayCompany = n.company || "(No company)";
+        return `
+          <button type="button" class="queue-item ${selected}" data-id="${escapeHtml(cap.capture_id)}">
+            <div class="queue-row-top">
+              <span class="queue-name">${escapeHtml(displayName)}</span>
+              <span class="mono muted" style="font-size:11.5px">${escapeHtml(cap.capture_id)}</span>
+            </div>
+            <div class="queue-meta">${escapeHtml(displayCompany)}${n.title ? " | " + escapeHtml(n.title) : ""}</div>
+            <div class="queue-row-bottom">
+              <span class="mono" style="font-size:11.5px;color:var(--ink-muted)">
+                <span class="status-dot ${dotClass(cap.review_status)}"></span>${escapeHtml(plan.action)}
+              </span>
+              <span class="mono" style="font-size:11.5px;color:var(--ink-muted)">
+                OCR ${Number(cap.quality_metrics.avg_ocr_confidence || 0).toFixed(2)}
+              </span>
+            </div>
+          </button>
+        `;
+      })
+      .join("");
+
+    els.queueList.querySelectorAll(".queue-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.selectedId = btn.getAttribute("data-id");
+        renderQueue();
+        renderInspector();
+      });
+    });
+  }
+
+  function badgeImageSrc(cap) {
+    if (cap.image_data_uri) return cap.image_data_uri;
+    const filename = String(cap.image_file || "").split("/").pop();
+    return `/badges/${encodeURIComponent(filename)}`;
+  }
+
+  function renderOcrBoxesSvg(predictions) {
+    return (predictions || [])
+      .map((p) => {
+        const x = Number(p.x) - Number(p.width) / 2;
+        const y = Number(p.y) - Number(p.height) / 2;
+        const w = Number(p.width);
+        const h = Number(p.height);
+        const conf = Number(p.confidence || 0);
+        const color = conf >= 0.8 ? "#157F53" : conf >= 0.7 ? "#B45309" : "#B91C1C";
+        return `
+          <g>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}" fill-opacity="0.10" stroke="${color}" stroke-width="2" rx="3" />
+            <rect x="${x}" y="${Math.max(0, y - 16)}" width="42" height="16" fill="${color}" rx="3" />
+            <text x="${x + 21}" y="${Math.max(12, y - 4)}" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">${conf.toFixed(2)}</text>
+          </g>
+        `;
+      })
+      .join("");
+  }
+
+  function renderDiffTable(diffs) {
+    const keys = Object.keys(diffs || {});
+    if (!keys.length) return "";
+    const rows = keys
+      .map(
+        (field) => `
+          <tr>
+            <td class="mono">${escapeHtml(field)}</td>
+            <td class="muted">${escapeHtml(diffs[field].existing)}</td>
+            <td><strong>${escapeHtml(diffs[field].captured)}</strong></td>
+          </tr>
+        `
+      )
+      .join("");
+    return `
+      <table class="diff-table">
+        <thead>
+          <tr><th>Field</th><th>Existing CRM Value</th><th>New Capture Value</th></tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }
+
+  function renderInspector() {
+    const cap = state.captures.find((c) => c.capture_id === state.selectedId);
+    if (!cap) {
+      els.inspector.innerHTML = `<div class="empty-state">Select a capture from the queue to inspect.</div>`;
+      return;
+    }
+
+    const n = cap.normalized;
+    const plan = cap.routing_plan;
+    const gov = cap.governance;
+    const suggested = gov.suggested_fixes || {};
+    const hasSuggestedEmail = Boolean(suggested.email);
+    const disabledAttr = state.staticMode ? "disabled" : "";
+
+    const checksHtml = (gov.checks || [])
+      .map((chk) => {
+        const pillCls = chk.status === "PASS" ? "pill-ok" : chk.status === "WARN" ? "pill-warn" : "pill-bad";
+        return `
+          <div class="check-row">
+            <div class="check-main">
+              <span class="pill ${pillCls}">${escapeHtml(chk.status)}</span>
+              <div>
+                <div class="check-code">${escapeHtml(chk.code)}</div>
+                <div class="check-detail">${escapeHtml(chk.detail)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    els.inspector.innerHTML = `
+      <div class="inspector-head">
+        <div>
+          <h2>${escapeHtml(n.full_name || "Unreadable / Non-Lead Capture")}</h2>
+          <p class="inspector-sub">
+            <span class="mono">${escapeHtml(cap.capture_id)}</span>
+            | Hash <span class="mono">${escapeHtml(cap.capture_hash)}</span>
+            | Captured by ${escapeHtml(cap.captured_by)}
+          </p>
+        </div>
+        <div class="head-badges">
+          ${statusPill(cap.review_status)}
+          ${commitPill(cap.commit_status, cap.committed_record_id)}
+        </div>
+      </div>
+
+      <div class="evidence-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Vision Evidence &amp; OCR Boxes</h3>
+            <label class="toggle-label">
+              <input id="toggle-ocr" type="checkbox" ${state.showOcrBoxes ? "checked" : ""}>
+              Show OCR Boxes
+            </label>
+          </div>
+          <div class="badge-stage">
+            <img src="${badgeImageSrc(cap)}" alt="Badge capture ${escapeHtml(cap.capture_id)}">
+            <svg class="ocr-overlay ${state.showOcrBoxes ? "" : "hidden"}" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet">
+              ${renderOcrBoxesSvg(cap.ocr_predictions)}
+            </svg>
+          </div>
+          <div class="booth-note">
+            <strong>Booth note:</strong> ${escapeHtml(cap.booth_notes || "None")}
+            <br><strong>Extraction note:</strong> ${escapeHtml(cap.extraction_notes || "None")}
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Salesforce Deduplication &amp; Routing Plan</h3>
+            <span class="pill pill-brand">${escapeHtml(plan.action)}</span>
+          </div>
+          <div class="kv-grid">
+            <div class="kv-item">
+              <div class="kv-label">Dedup Path</div>
+              <div class="kv-val mono">${escapeHtml(plan.dedup_path)}</div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Target Object</div>
+              <div class="kv-val mono">${escapeHtml(plan.target_object)}</div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Assigned Owner</div>
+              <div class="kv-val">${escapeHtml(plan.owner_name || "Unassigned")}</div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Segment / Territory / SLA</div>
+              <div class="kv-val">${escapeHtml(plan.segment)} | ${escapeHtml(plan.territory)}${plan.sla_minutes ? " | " + plan.sla_minutes + "m SLA" : ""}</div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Matched CRM Record</div>
+              <div class="kv-val mono">${escapeHtml(plan.matched_record_id || "Net-New")}</div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Matched Account</div>
+              <div class="kv-val">${escapeHtml(plan.matched_account_name || "None")}</div>
+            </div>
+          </div>
+          <div class="routing-note">${escapeHtml(plan.routing_reason)}</div>
+          ${renderDiffTable(plan.field_diffs)}
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px">
+        <div class="panel-head">
+          <h3>AI Governance Checks</h3>
+          ${
+            hasSuggestedEmail && !state.staticMode
+              ? `<button id="btn-apply-fix" type="button" class="btn btn-secondary btn-xs">Apply Suggested Email Fix (${escapeHtml(suggested.email)})</button>`
+              : `<span class="mono muted" style="font-size:12px">Min OCR: ${Number(cap.quality_metrics.min_ocr_confidence || 0).toFixed(2)} | Avg: ${Number(cap.quality_metrics.avg_ocr_confidence || 0).toFixed(2)}</span>`
+          }
+        </div>
+        <div class="checks-list">${checksHtml}</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Human-in-the-Loop Review &amp; Field Corrections</h3>
+          <span class="mono muted" style="font-size:12px">Dry-run by default</span>
+        </div>
+        <form id="review-form">
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="f-first">First Name</label>
+              <input id="f-first" name="first_name" value="${escapeHtml(n.first_name)}" ${disabledAttr}>
+            </div>
+            <div class="field-group">
+              <label for="f-last">Last Name</label>
+              <input id="f-last" name="last_name" value="${escapeHtml(n.last_name)}" ${disabledAttr}>
+            </div>
+            <div class="field-group">
+              <label for="f-title">Job Title</label>
+              <input id="f-title" name="title" value="${escapeHtml(n.title)}" ${disabledAttr}>
+            </div>
+            <div class="field-group">
+              <label for="f-company">Company</label>
+              <input id="f-company" name="company" value="${escapeHtml(n.company)}" ${disabledAttr}>
+            </div>
+            <div class="field-group">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" value="${escapeHtml(n.email)}" ${disabledAttr}>
+            </div>
+            <div class="field-group">
+              <label for="f-phone">Phone (E.164)</label>
+              <input id="f-phone" name="phone_e164" value="${escapeHtml(n.phone_e164 || n.phone_raw)}" ${disabledAttr}>
+            </div>
+          </div>
+          <div class="field-group" style="margin-bottom:12px">
+            <label for="f-notes">Reviewer Audit Note</label>
+            <input id="f-notes" name="reviewer_notes" value="${escapeHtml(cap.reviewer_notes || "")}" placeholder="Optional note explaining approval, correction, or rejection" ${disabledAttr}>
+          </div>
+          <div class="decision-bar">
+            ${
+              state.staticMode
+                ? `<span class="static-note">Read-only HTML snapshot. Run <span class="mono">python3 -m src.server</span> to edit, approve, and commit interactively.</span>`
+                : `
+                  <div class="decision-buttons">
+                    <button type="button" id="btn-approve" class="btn btn-ok">Approve &amp; Re-Route</button>
+                    <button type="button" id="btn-reject" class="btn btn-danger">Reject Capture</button>
+                    <button type="button" id="btn-commit-one" class="btn btn-primary" ${cap.commit_status === "COMMITTED" ? "disabled" : ""}>Commit This Record</button>
+                  </div>
+                  <span class="mono muted" style="font-size:12px">${cap.reviewer_actor ? "Last reviewed by " + escapeHtml(cap.reviewer_actor) : "Awaiting reviewer action"}</span>
+                `
+            }
+          </div>
+        </form>
+      </div>
+    `;
+
+    const toggle = document.getElementById("toggle-ocr");
+    if (toggle) {
+      toggle.addEventListener("change", () => {
+        state.showOcrBoxes = toggle.checked;
+        const overlay = els.inspector.querySelector(".ocr-overlay");
+        if (overlay) overlay.classList.toggle("hidden", !state.showOcrBoxes);
+      });
+    }
+
+    const fixBtn = document.getElementById("btn-apply-fix");
+    if (fixBtn) {
+      fixBtn.addEventListener("click", () => {
+        const emailInput = document.getElementById("f-email");
+        if (emailInput) emailInput.value = suggested.email;
+        showToast(`Applied suggested email fix (${suggested.email}). Click Approve & Re-Route to save.`, "ok");
+      });
+    }
+
+    if (!state.staticMode) {
+      document.getElementById("btn-approve").addEventListener("click", () => submitDecision(cap.capture_id, "APPROVE"));
+      document.getElementById("btn-reject").addEventListener("click", () => submitDecision(cap.capture_id, "REJECT"));
+      document.getElementById("btn-commit-one").addEventListener("click", () => commitRecords(cap.capture_id));
+    }
+  }
+
+  async function submitDecision(captureId, decision) {
+    const form = document.getElementById("review-form");
+    const overrides = {
+      first_name: form.querySelector("#f-first").value,
+      last_name: form.querySelector("#f-last").value,
+      title: form.querySelector("#f-title").value,
+      company: form.querySelector("#f-company").value,
+      email: form.querySelector("#f-email").value,
+      phone_e164: form.querySelector("#f-phone").value,
+    };
+    const notes = form.querySelector("#f-notes").value;
+
+    const resp = await fetch("/api/decision", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        capture_id: captureId,
+        decision,
+        actor: "RevOps Console",
+        notes,
+        field_overrides: overrides,
+      }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      showToast(data.error || "Failed to save decision.", "warn");
+      return;
+    }
+    state.summary = data.summary;
+    state.captures = data.captures;
+    await refreshUpsertPlan();
+    renderAll();
+    showToast(`${captureId} marked ${decision} and routing recalculated.`, "ok");
+  }
+
+  async function commitRecords(captureId = null) {
+    const resp = await fetch("/api/commit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ capture_id: captureId, actor: "RevOps Console" }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      showToast(data.error || "Commit failed.", "warn");
+      return;
+    }
+    state.summary = data.summary;
+    state.captures = data.captures;
+    state.upsertPlan = data.upsert_plan;
+    renderAll();
+    const committed = (data.results || []).filter((r) => r.result === "COMMITTED").length;
+    const already = (data.results || []).filter((r) => r.result === "ALREADY_COMMITTED").length;
+    showToast(`Commit finished: ${committed} newly written, ${already} already committed (idempotent).`, "ok");
+  }
+
+  async function resetDemo() {
+    const resp = await fetch("/api/reset", { method: "POST" });
+    const data = await resp.json();
+    state.summary = data.summary;
+    state.captures = data.captures;
+    state.upsertPlan = data.upsert_plan;
+    state.selectedId = state.captures[0]?.capture_id || null;
+    renderAll();
+    showToast("Demo CRM sandbox reset to clean dry-run staging state.", "ok");
+  }
+
+  async function refreshUpsertPlan() {
+    if (state.staticMode) return;
+    const resp = await fetch("/api/export/upsert-plan");
+    if (resp.ok) state.upsertPlan = await resp.json();
+  }
+
+  function downloadUpsertJson() {
+    if (!state.upsertPlan) return;
+    const blob = new Blob([JSON.stringify(state.upsertPlan, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "salesforce_upsert_plan.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function renderAll() {
+    renderTopMode();
+    renderKpis();
+    renderQueue();
+    renderInspector();
+  }
+
+  async function boot() {
+    els.filterBar.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.filter = chip.getAttribute("data-filter");
+        els.filterBar.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        renderQueue();
+        renderInspector();
+      });
+    });
+
+    els.btnExport.addEventListener("click", downloadUpsertJson);
+    els.btnReset.addEventListener("click", resetDemo);
+    els.btnCommitAll.addEventListener("click", () => commitRecords(null));
+
+    if (window.__STATIC_SNAPSHOT__) {
+      const snap = window.__STATIC_SNAPSHOT__;
+      state.staticMode = true;
+      state.summary = snap.summary;
+      state.captures = snap.captures;
+      state.upsertPlan = snap.upsert_plan;
+      state.selectedId = state.captures[0]?.capture_id || null;
+      renderAll();
+      return;
+    }
+
+    const resp = await fetch("/api/state");
+    const data = await resp.json();
+    state.staticMode = false;
+    state.summary = data.summary;
+    state.captures = data.captures;
+    state.upsertPlan = data.upsert_plan;
+    state.selectedId = state.captures[0]?.capture_id || null;
+    renderAll();
+  }
+
+  boot();
+})();
+
+</script>
+</body>
+</html>

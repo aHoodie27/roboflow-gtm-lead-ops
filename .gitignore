@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.env
+out/*.db
+out/artifacts/
+.DS_Store
+.venv/
+venv/

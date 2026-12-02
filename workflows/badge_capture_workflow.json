@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "inputs": [
+    {
+      "type": "InferenceImage",
+      "name": "image"
+    },
+    {
+      "type": "InferenceParameter",
+      "name": "event_name",
+      "default_value": "Vision AI Summit 2026"
+    },
+    {
+      "type": "InferenceParameter",
+      "name": "booth_owner",
+      "default_value": "Field Marketing Team"
+    }
+  ],
+  "steps": [
+    {
+      "type": "roboflow_core/ocr_model@v1",
+      "name": "badge_ocr",
+      "image": "$inputs.image"
+    },
+    {
+      "type": "roboflow_core/google_gemini@v6",
+      "name": "extract_lead_fields",
+      "images": "$inputs.image",
+      "task_type": "structured-answering",
+      "model_version": "gemini-2.5-flash",
+      "prompt": "Extract B2B event lead details from this conference badge or business card image. Do not invent missing fields. Return null for any field not clearly visible.",
+      "output_structure": {
+        "full_name": "Attendee full name, or null if unreadable",
+        "title": "Job title, or null",
+        "company": "Company or organization name, or null",
+        "email": "Email address printed on the badge or card, or null",
+        "phone": "Phone number printed on the badge or card, or null",
+        "website": "Company website domain if visible, or null",
+        "region_hint": "City, state, or country if visible, or null",
+        "is_vendor_or_non_lead": "Boolean true if this is a booth flyer, swag card, or non-person handout rather than a contact",
+        "extraction_notes": "Short note on any blur, glare, partial crop, or suspected OCR typo"
+      }
+    },
+    {
+      "type": "roboflow_core/json_parser@v1",
+      "name": "parse_lead_json",
+      "raw_json": "$steps.extract_lead_fields.output",
+      "expected_fields": [
+        "full_name",
+        "title",
+        "company",
+        "email",
+        "phone",
+        "website",
+        "region_hint",
+        "is_vendor_or_non_lead",
+        "extraction_notes"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "type": "JsonField",
+      "name": "raw_ocr_text",
+      "selector": "$steps.badge_ocr.result"
+    },
+    {
+      "type": "JsonField",
+      "name": "ocr_predictions",
+      "selector": "$steps.badge_ocr.predictions"
+    },
+    {
+      "type": "JsonField",
+      "name": "structured_lead",
+      "selector": "$steps.parse_lead_json.*"
+    },
+    {
+      "type": "JsonField",
+      "name": "event_name",
+      "selector": "$inputs.event_name"
+    },
+    {
+      "type": "JsonField",
+      "name": "booth_owner",
+      "selector": "$inputs.booth_owner"
+    }
+  ]
+}

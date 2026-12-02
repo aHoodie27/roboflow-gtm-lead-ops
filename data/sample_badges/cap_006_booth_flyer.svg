@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <rect width="640" height="400" rx="18" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <rect x="24" y="24" width="592" height="352" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="190" y="54" width="260" height="32" rx="16" fill="#EA580C"/>
+  <text x="320" y="75" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#FFFFFF">EXPO FLOOR PROMO FLYER</text>
+
+  <text x="100" y="160" font-family="IBM Plex Sans, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#9A3412">WIN A DRONE AT BOOTH #412!</text>
+  <text x="110" y="212" font-family="IBM Plex Sans, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#C2410C">SCAN QR TO ENTER RAFFLE</text>
+  <text x="100" y="262" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="#7C2D12">SKYFRAME HARDWARE EXPO GIVEAWAY</text>
+
+  <rect x="260" y="294" width="120" height="58" rx="6" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="320" y="328" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#9A3412">[QR PLACEHOLDER]</text>
+</svg>

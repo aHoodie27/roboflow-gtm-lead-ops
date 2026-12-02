@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roboflow GTM Lead Ops | RevOps Review Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true">RF</div>
+        <div>
+          <h1>Roboflow GTM Lead Ops</h1>
+          <p class="subtitle">Event Badge Capture to Governed Salesforce Ingestion</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="mode-pill" class="pill pill-neutral">Loading...</span>
+        <button id="btn-export-json" class="btn btn-secondary" type="button">Download Upsert JSON</button>
+        <button id="btn-reset" class="btn btn-secondary" type="button">Reset Demo</button>
+        <button id="btn-commit-all" class="btn btn-primary" type="button">Commit Approved</button>
+      </div>
+    </header>
+
+    <section class="kpi-strip" id="kpi-strip" aria-label="Pipeline metrics"></section>
+
+    <div id="toast-banner" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <main class="workbench">
+      <aside class="queue-pane" aria-label="Capture review queue">
+        <div class="queue-header">
+          <div class="queue-title-row">
+            <h2>Ingestion Queue</h2>
+            <span id="queue-count" class="mono muted">0 items</span>
+          </div>
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter captures by review status">
+            <button class="filter-chip active" data-filter="ALL" type="button">All</button>
+            <button class="filter-chip" data-filter="NEEDS_REVIEW" type="button">Needs Review</button>
+            <button class="filter-chip" data-filter="APPROVED" type="button">Approved</button>
+            <button class="filter-chip" data-filter="REJECTED" type="button">Rejected</button>
+          </div>
+        </div>
+        <div class="queue-list" id="queue-list"></div>
+      </aside>
+
+      <section class="inspector-pane" id="inspector-pane" aria-label="Capture inspector">
+        <div class="empty-state">Select a capture from the queue to inspect OCR evidence, routing, and governance checks.</div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

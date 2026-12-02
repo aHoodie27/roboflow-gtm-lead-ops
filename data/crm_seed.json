@@ -1,0 +1,149 @@
+{
+  "org_metadata": {
+    "org_name": "Roboflow GTM Demo Sandbox",
+    "default_campaign_id": "701RF0000001VIS",
+    "sla_minutes_by_segment": {
+      "Enterprise": 15,
+      "Mid-Market": 60,
+      "SMB": 240
+    }
+  },
+  "reps": [
+    {
+      "rep_id": "005RF0000001ENTW",
+      "name": "Elena Vance",
+      "email": "elena.vance@example-gtm.io",
+      "segment": "Enterprise",
+      "territory": "US-West",
+      "role": "Enterprise AE",
+      "active": true
+    },
+    {
+      "rep_id": "005RF0000002ENTE",
+      "name": "Marcus Cole",
+      "email": "marcus.cole@example-gtm.io",
+      "segment": "Enterprise",
+      "territory": "US-East",
+      "role": "Enterprise AE",
+      "active": true
+    },
+    {
+      "rep_id": "005RF0000003MMW",
+      "name": "Priya Nair",
+      "email": "priya.nair@example-gtm.io",
+      "segment": "Mid-Market",
+      "territory": "US-West",
+      "role": "Mid-Market AE",
+      "active": true
+    },
+    {
+      "rep_id": "005RF0000004MME",
+      "name": "David Kim",
+      "email": "david.kim@example-gtm.io",
+      "segment": "Mid-Market",
+      "territory": "US-East",
+      "role": "Mid-Market AE",
+      "active": true
+    },
+    {
+      "rep_id": "005RF0000005SDR1",
+      "name": "Tessa Brooks",
+      "email": "tessa.brooks@example-gtm.io",
+      "segment": "SMB",
+      "territory": "Global",
+      "role": "Inbound SDR",
+      "active": true
+    },
+    {
+      "rep_id": "005RF0000006SDR2",
+      "name": "Omar Haddad",
+      "email": "omar.haddad@example-gtm.io",
+      "segment": "SMB",
+      "territory": "Global",
+      "role": "Inbound SDR",
+      "active": true
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "701RF0000001VIS",
+      "name": "Vision AI Summit 2026 - Booth",
+      "type": "Trade Show",
+      "status": "In Progress",
+      "start_date": "2026-12-01"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "001RF0000001NXS",
+      "name": "Nexus Robotics Inc.",
+      "domain": "nexusrobotics.com",
+      "segment": "Enterprise",
+      "territory": "US-West",
+      "account_type": "Customer",
+      "annual_revenue": 185000000,
+      "owner_id": "005RF0000001ENTW",
+      "owner_name": "Elena Vance"
+    },
+    {
+      "id": "001RF0000002VRT",
+      "name": "Vertex Logistics Group",
+      "domain": "vertexlogistics.io",
+      "segment": "Enterprise",
+      "territory": "US-East",
+      "account_type": "Customer",
+      "annual_revenue": 420000000,
+      "owner_id": "005RF0000002ENTE",
+      "owner_name": "Marcus Cole"
+    },
+    {
+      "id": "001RF0000003KNT",
+      "name": "Kestrel Manufacturing",
+      "domain": "kestrelmfg.com",
+      "segment": "Mid-Market",
+      "territory": "US-East",
+      "account_type": "Prospect",
+      "annual_revenue": 64000000,
+      "owner_id": "005RF0000004MME",
+      "owner_name": "David Kim"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "003RF0000001DCK",
+      "account_id": "001RF0000001NXS",
+      "first_name": "Hannah",
+      "last_name": "Cho",
+      "title": "Director of Computer Vision",
+      "email": "hannah.cho@nexusrobotics.com",
+      "phone": "+14155550192",
+      "owner_id": "005RF0000001ENTW"
+    },
+    {
+      "id": "003RF0000002VRT",
+      "account_id": "001RF0000002VRT",
+      "first_name": "Devon",
+      "last_name": "Alvarez",
+      "title": "VP of Warehouse Automation",
+      "email": "devon.alvarez@vertexlogistics.io",
+      "phone": "+12125550148",
+      "owner_id": "005RF0000002ENTE"
+    }
+  ],
+  "leads": [
+    {
+      "id": "00QRF0000001MTR",
+      "first_name": "Jordan",
+      "last_name": "Patel",
+      "company": "MetricGrid Industrial",
+      "company_domain": "metricgrid.ai",
+      "title": "Engineering Manager",
+      "email": "j.patel@metricgrid.ai",
+      "phone": "",
+      "status": "Working - Contacted",
+      "owner_id": "005RF0000003MMW",
+      "owner_name": "Priya Nair",
+      "source": "Inbound Webinar"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <rect width="640" height="400" rx="18" fill="#FFFFFF" stroke="#D5DCE6" stroke-width="2"/>
+  <rect x="275" y="14" width="90" height="14" rx="7" fill="#E6EBF2"/>
+  <rect x="0" y="42" width="640" height="58" fill="#171C28"/>
+  <text x="36" y="76" font-family="IBM Plex Sans, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="1.2">VISION AI SUMMIT 2026</text>
+  <rect x="498" y="57" width="106" height="28" rx="6" fill="#157F53"/>
+  <text x="551" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#FFFFFF">SPEAKER</text>
+
+  <text x="100" y="156" font-family="IBM Plex Sans, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#121722">HANNAH CHO</text>
+  <text x="100" y="192" font-family="IBM Plex Sans, -apple-system, sans-serif" font-size="18" font-weight="500" fill="#3B4559">Director of Computer Vision</text>
+  <text x="100" y="232" font-family="IBM Plex Sans, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#157F53">NEXUS ROBOTICS INC.</text>
+
+  <line x1="100" y1="252" x2="540" y2="252" stroke="#E2E6EE" stroke-width="1.5"/>
+  <text x="100" y="280" font-family="IBM Plex Mono, monospace" font-size="15" fill="#1F2937">hannah.cho@nexusrobotics.com</text>
+  <text x="100" y="309" font-family="IBM Plex Mono, monospace" font-size="14" fill="#525E75">San Francisco, CA</text>
+
+  <rect x="36" y="346" width="568" height="32" rx="6" fill="#F3F5F9"/>
+  <text x="52" y="367" font-family="IBM Plex Mono, monospace" font-size="12" fill="#525E75">PASS ID: VIS26-SPK09  |  KEYNOTE: ROBOTICS AT SCALE</text>
+</svg>

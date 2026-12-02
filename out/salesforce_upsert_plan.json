@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-12-02T19:51:14Z",
+  "dry_run_default": true,
+  "idempotency_key": "Capture_Hash__c",
+  "approved_operations": [
+    {
+      "capture_id": "CAP-001",
+      "external_id_field": "Capture_Hash__c",
+      "external_id": "ece3565c9dc5dcc1",
+      "operation": "CREATE_LEAD",
+      "sobject": "Lead",
+      "matched_record_id": null,
+      "matched_account_id": null,
+      "owner_id": "005RF0000002ENTE",
+      "owner_name": "Marcus Cole",
+      "sla_minutes": 15,
+      "campaign_id": "701RF0000001VIS",
+      "commit_status": "DRY_RUN_ONLY",
+      "fields": {
+        "FirstName": "Sienna",
+        "LastName": "Brooks",
+        "Title": "VP of Manufacturing Systems",
+        "Company": "AeroForge Automation",
+        "Email": "sienna.brooks@aeroforge.io",
+        "Phone": "+13125550184",
+        "LeadSource": "Event Booth - Vision AI Summit 2026 - Booth",
+        "Territory__c": "US-East",
+        "Segment__c": "Enterprise",
+        "Booth_Notes__c": "Asked about edge deployment for 14 packaging plants in Q1."
+      }
+    },
+    {
+      "capture_id": "CAP-002",
+      "external_id_field": "Capture_Hash__c",
+      "external_id": "4e9b29692a46b0c9",
+      "operation": "ATTACH_CAMPAIGN_MEMBER",
+      "sobject": "CampaignMember",
+      "matched_record_id": "003RF0000001DCK",
+      "matched_account_id": "001RF0000001NXS",
+      "owner_id": "005RF0000001ENTW",
+      "owner_name": "Elena Vance",
+      "sla_minutes": 15,
+      "campaign_id": "701RF0000001VIS",
+      "commit_status": "DRY_RUN_ONLY",
+      "fields": {
+        "FirstName": "Hannah",
+        "LastName": "Cho",
+        "Title": "Director of Computer Vision",
+        "Company": "Nexus Robotics Inc.",
+        "Email": "hannah.cho@nexusrobotics.com",
+        "Phone": "",
+        "LeadSource": "Event Booth - Vision AI Summit 2026 - Booth",
+        "Territory__c": "US-West",
+        "Segment__c": "Enterprise",
+        "Booth_Notes__c": "Current Nexus customer; stopped by to ask about Workflow v2 latency benchmarks."
+      }
+    },
+    {
+      "capture_id": "CAP-003",
+      "external_id_field": "Capture_Hash__c",
+      "external_id": "b4e5ea56885df000",
+      "operation": "CREATE_CONTACT_UNDER_ACCOUNT",
+      "sobject": "Contact",
+      "matched_record_id": "001RF0000002VRT",
+      "matched_account_id": "001RF0000002VRT",
+      "owner_id": "005RF0000002ENTE",
+      "owner_name": "Marcus Cole",
+      "sla_minutes": 15,
+      "campaign_id": "701RF0000001VIS",
+      "commit_status": "DRY_RUN_ONLY",
+      "fields": {
+        "FirstName": "Carlos",
+        "LastName": "Mendez",
+        "Title": "Senior Operations Engineer",
+        "Company": "Vertex Logistics Group",
+        "Email": "carlos.mendez@vertexlogistics.io",
+        "Phone": "+12125550177",
+        "LeadSource": "Event Booth - Vision AI Summit 2026 - Booth",
+        "Territory__c": "US-East",
+        "Segment__c": "Enterprise",
+        "Booth_Notes__c": "New operations lead from Vertex Logistics east coast hub looking at dock camera QA."
+      }
+    }
+  ],
+  "held_or_rejected": [
+    {
+      "capture_id": "CAP-004",
+      "review_status": "NEEDS_HUMAN_REVIEW",
+      "reason_codes": [
+        "OPEN_LEAD_ENRICHMENT_CONFLICT"
+      ]
+    },
+    {
+      "capture_id": "CAP-005",
+      "review_status": "NEEDS_HUMAN_REVIEW",
+      "reason_codes": [
+        "LOW_OCR_CONFIDENCE",
+        "DOMAIN_TYPO_SUSPECTED",
+        "PERSONAL_EMAIL_DOMAIN",
+        "PHONE_FORMAT_INCOMPLETE"
+      ]
+    },
+    {
+      "capture_id": "CAP-006",
+      "review_status": "REJECTED",
+      "reason_codes": [
+        "NON_LEAD_CAPTURE",
+        "INSUFFICIENT_CONTACT_DATA"
+      ]
+    }
+  ]
+}

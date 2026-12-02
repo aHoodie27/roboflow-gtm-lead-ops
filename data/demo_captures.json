@@ -1,0 +1,170 @@
+{
+  "campaign_name": "Vision AI Summit 2026 - Booth",
+  "captures": [
+    {
+      "capture_id": "CAP-001",
+      "captured_at": "2026-12-02T10:12:18Z",
+      "captured_by": "Booth Rep - Alex M.",
+      "image_file": "data/sample_badges/cap_001_sienna_brooks.svg",
+      "booth_notes": "Asked about edge deployment for 14 packaging plants in Q1.",
+      "roboflow_response": {
+        "raw_ocr_text": "VISION AI SUMMIT 2026\nATTENDEE\nSIENNA BROOKS\nVP of Manufacturing Systems\nAEROFORGE AUTOMATION\nsienna.brooks@aeroforge.io\n(312) 555-0184 | Chicago, IL",
+        "ocr_predictions": [
+          {"text": "SIENNA BROOKS", "confidence": 0.98, "x": 225, "y": 146, "width": 250, "height": 34},
+          {"text": "VP of Manufacturing Systems", "confidence": 0.96, "x": 255, "y": 186, "width": 310, "height": 22},
+          {"text": "AEROFORGE AUTOMATION", "confidence": 0.97, "x": 240, "y": 224, "width": 280, "height": 24},
+          {"text": "sienna.brooks@aeroforge.io", "confidence": 0.97, "x": 242, "y": 274, "width": 284, "height": 20},
+          {"text": "(312) 555-0184 | Chicago, IL", "confidence": 0.94, "x": 245, "y": 304, "width": 290, "height": 18}
+        ],
+        "structured_lead": {
+          "full_name": "Sienna Brooks",
+          "title": "VP of Manufacturing Systems",
+          "company": "AeroForge Automation",
+          "email": "sienna.brooks@aeroforge.io",
+          "phone": "(312) 555-0184",
+          "website": "aeroforge.io",
+          "region_hint": "Chicago, IL",
+          "is_vendor_or_non_lead": false,
+          "extraction_notes": "Crisp badge photo; all fields verified."
+        }
+      }
+    },
+    {
+      "capture_id": "CAP-002",
+      "captured_at": "2026-12-02T10:28:44Z",
+      "captured_by": "Booth Rep - Alex M.",
+      "image_file": "data/sample_badges/cap_002_hannah_cho.svg",
+      "booth_notes": "Current Nexus customer; stopped by to ask about Workflow v2 latency benchmarks.",
+      "roboflow_response": {
+        "raw_ocr_text": "VISION AI SUMMIT 2026\nSPEAKER\nHANNAH CHO\nDirector of Computer Vision\nNEXUS ROBOTICS INC.\nhannah.cho@nexusrobotics.com\nSan Francisco, CA",
+        "ocr_predictions": [
+          {"text": "HANNAH CHO", "confidence": 0.99, "x": 210, "y": 146, "width": 220, "height": 34},
+          {"text": "Director of Computer Vision", "confidence": 0.97, "x": 250, "y": 186, "width": 300, "height": 22},
+          {"text": "NEXUS ROBOTICS INC.", "confidence": 0.98, "x": 235, "y": 224, "width": 270, "height": 24},
+          {"text": "hannah.cho@nexusrobotics.com", "confidence": 0.99, "x": 255, "y": 274, "width": 310, "height": 20}
+        ],
+        "structured_lead": {
+          "full_name": "Hannah Cho",
+          "title": "Director of Computer Vision",
+          "company": "Nexus Robotics Inc.",
+          "email": "hannah.cho@nexusrobotics.com",
+          "phone": null,
+          "website": "nexusrobotics.com",
+          "region_hint": "San Francisco, CA",
+          "is_vendor_or_non_lead": false,
+          "extraction_notes": "Speaker badge; clear print."
+        }
+      }
+    },
+    {
+      "capture_id": "CAP-003",
+      "captured_at": "2026-12-02T11:05:09Z",
+      "captured_by": "Booth Rep - Samira K.",
+      "image_file": "data/sample_badges/cap_003_carlos_mendez.svg",
+      "booth_notes": "New operations lead from Vertex Logistics east coast hub looking at dock camera QA.",
+      "roboflow_response": {
+        "raw_ocr_text": "VISION AI SUMMIT 2026\nATTENDEE\nCARLOS MENDEZ\nSenior Operations Engineer\nVERTEX LOGISTICS GROUP\ncarlos.mendez@vertexlogistics.io\n212-555-0177 | New York, NY",
+        "ocr_predictions": [
+          {"text": "CARLOS MENDEZ", "confidence": 0.97, "x": 230, "y": 146, "width": 260, "height": 34},
+          {"text": "Senior Operations Engineer", "confidence": 0.95, "x": 248, "y": 186, "width": 296, "height": 22},
+          {"text": "VERTEX LOGISTICS GROUP", "confidence": 0.97, "x": 246, "y": 224, "width": 292, "height": 24},
+          {"text": "carlos.mendez@vertexlogistics.io", "confidence": 0.96, "x": 260, "y": 274, "width": 320, "height": 20},
+          {"text": "212-555-0177 | New York, NY", "confidence": 0.93, "x": 245, "y": 304, "width": 290, "height": 18}
+        ],
+        "structured_lead": {
+          "full_name": "Carlos Mendez",
+          "title": "Senior Operations Engineer",
+          "company": "Vertex Logistics Group",
+          "email": "carlos.mendez@vertexlogistics.io",
+          "phone": "212-555-0177",
+          "website": "vertexlogistics.io",
+          "region_hint": "New York, NY",
+          "is_vendor_or_non_lead": false,
+          "extraction_notes": "Clear badge scan."
+        }
+      }
+    },
+    {
+      "capture_id": "CAP-004",
+      "captured_at": "2026-12-02T11:41:30Z",
+      "captured_by": "Booth Rep - Samira K.",
+      "image_file": "data/sample_badges/cap_004_jordan_patel.svg",
+      "booth_notes": "Recently promoted to Head of Quality Engineering; wants updated pricing deck.",
+      "roboflow_response": {
+        "raw_ocr_text": "VISION AI SUMMIT 2026\nATTENDEE\nJORDAN PATEL\nHead of Quality Engineering\nMETRICGRID INDUSTRIAL\nj.patel@metricgrid.ai\n(415) 555-0133 | San Jose, CA",
+        "ocr_predictions": [
+          {"text": "JORDAN PATEL", "confidence": 0.96, "x": 222, "y": 146, "width": 244, "height": 34},
+          {"text": "Head of Quality Engineering", "confidence": 0.95, "x": 252, "y": 186, "width": 304, "height": 22},
+          {"text": "METRICGRID INDUSTRIAL", "confidence": 0.96, "x": 242, "y": 224, "width": 284, "height": 24},
+          {"text": "j.patel@metricgrid.ai", "confidence": 0.97, "x": 220, "y": 274, "width": 240, "height": 20},
+          {"text": "(415) 555-0133 | San Jose, CA", "confidence": 0.95, "x": 248, "y": 304, "width": 296, "height": 18}
+        ],
+        "structured_lead": {
+          "full_name": "Jordan Patel",
+          "title": "Head of Quality Engineering",
+          "company": "MetricGrid Industrial",
+          "email": "j.patel@metricgrid.ai",
+          "phone": "(415) 555-0133",
+          "website": "metricgrid.ai",
+          "region_hint": "San Jose, CA",
+          "is_vendor_or_non_lead": false,
+          "extraction_notes": "Title and direct mobile number differ from existing open lead."
+        }
+      }
+    },
+    {
+      "capture_id": "CAP-005",
+      "captured_at": "2026-12-02T13:15:52Z",
+      "captured_by": "Booth Rep - Alex M.",
+      "image_file": "data/sample_badges/cap_005_liam_oconnor.svg",
+      "booth_notes": "Handwritten email on back of card under overhead glare; wants pilot for 3 distribution sites.",
+      "roboflow_response": {
+        "raw_ocr_text": "LIAM O'CONNOR\nPlant Ops Lead\nKestrel Mfg\nliam.ops.kestrel@gmail.con\n(617) 555-019",
+        "ocr_predictions": [
+          {"text": "LIAM O'CONNOR", "confidence": 0.84, "x": 226, "y": 146, "width": 252, "height": 34},
+          {"text": "Plant Ops Lead", "confidence": 0.78, "x": 205, "y": 186, "width": 210, "height": 22},
+          {"text": "Kestrel Mfg", "confidence": 0.72, "x": 195, "y": 224, "width": 190, "height": 24},
+          {"text": "liam.ops.kestrel@gmail.con", "confidence": 0.61, "x": 244, "y": 274, "width": 288, "height": 20},
+          {"text": "(617) 555-019", "confidence": 0.58, "x": 190, "y": 304, "width": 180, "height": 18}
+        ],
+        "structured_lead": {
+          "full_name": "Liam O'Connor",
+          "title": "Plant Ops Lead",
+          "company": "Kestrel Mfg",
+          "email": "liam.ops.kestrel@gmail.con",
+          "phone": "(617) 555-019",
+          "website": null,
+          "region_hint": "Boston, MA",
+          "is_vendor_or_non_lead": false,
+          "extraction_notes": "Glare over email TLD (.con likely .com) and clipped final phone digit."
+        }
+      }
+    },
+    {
+      "capture_id": "CAP-006",
+      "captured_at": "2026-12-02T14:02:11Z",
+      "captured_by": "Booth Rep - Samira K.",
+      "image_file": "data/sample_badges/cap_006_booth_flyer.svg",
+      "booth_notes": "Accidental upload of neighboring booth raffle card.",
+      "roboflow_response": {
+        "raw_ocr_text": "WIN A DRONE AT BOOTH #412!\nSCAN QR TO ENTER RAFFLE\nSKYFRAME HARDWARE EXPO GIVEAWAY",
+        "ocr_predictions": [
+          {"text": "WIN A DRONE AT BOOTH #412!", "confidence": 0.91, "x": 280, "y": 152, "width": 360, "height": 30},
+          {"text": "SCAN QR TO ENTER RAFFLE", "confidence": 0.88, "x": 270, "y": 205, "width": 320, "height": 24},
+          {"text": "SKYFRAME HARDWARE EXPO GIVEAWAY", "confidence": 0.86, "x": 295, "y": 255, "width": 390, "height": 22}
+        ],
+        "structured_lead": {
+          "full_name": null,
+          "title": null,
+          "company": "SkyFrame Hardware",
+          "email": null,
+          "phone": null,
+          "website": null,
+          "region_hint": null,
+          "is_vendor_or_non_lead": true,
+          "extraction_notes": "Promotional raffle flyer with no attendee contact details."
+        }
+      }
+    }
+  ]
+}
